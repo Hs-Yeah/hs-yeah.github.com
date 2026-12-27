@@ -1,0 +1,31 @@
+---
+import type { GetStaticPaths } from 'astro';
+import PostLayout from '../../../../../layouts/PostLayout.astro';
+import { getPosts, postParts, type Post } from '../../../../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts(); // 按时间降序：index 越小越新
+  return posts.map((post, i) => ({
+    params: {
+      year: postParts(post).year,
+      month: postParts(post).month,
+      day: postParts(post).day,
+      slug: post.data.slug,
+    },
+    props: {
+      post,
+      next: posts[i - 1],
+      prev: posts[i + 1],
+    },
+  }));
+}
+
+interface Props {
+  post: Post;
+  prev?: Post;
+  next?: Post;
+}
+const { post, prev, next } = Astro.props;
+---
+
+<PostLayout post={post} prev={prev} next={next} />

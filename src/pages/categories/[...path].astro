@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostItem from '../../components/PostItem.astro';
+import {
+  buildCategoryTree,
+  categoryUrl,
+  flattenCategories,
+  getPosts,
+  type CategoryNode,
+} from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const flat = flattenCategories(buildCategoryTree(posts));
+  return flat.map((node) => ({
+    params: { path: node.segments.join('/') },
+    props: { node, all: flat },
+  }));
+}
+
+interface Props {
+  node: CategoryNode;
+  all: CategoryNode[];
+}
+const { node, all } = Astro.props;
+
+const parents = node.segments.slice(0, -1).map((_, i) => {
+  const segs = node.segments.slice(0, i + 1);
+  return {
+    name: node.names[i],
+    url: categoryUrl(segs),
+  };
+});
+const parentUrl = parents.length ? parents[parents.length - 1].url : '/categories/';
+const titlePath = node.names.join(' / ');
+---
+
+<BaseLayout
+  title={`${titlePath} · 分类`}
+  description={`分类 ${titlePath} 下的全部文章，共 ${node.posts.length} 篇。`}
+  page="category"
+  backTo={parentUrl}
+>
+  <div class="wrap wrap--narrow">
+    <header class="page-head">
+      <nav class="crumbs" aria-label="分类路径">
+        <a href="/categories/">分类</a>
+        {
+          parents.map((p) => (
+            <>
+              <span class="crumbs__sep" aria-hidden="true">/</span>
+              <a href={p.url}>{p.name}</a>
+            </>
+          ))
+        }
+        <span class="crumbs__sep" aria-hidden="true">/</span>
+        <span aria-current="page">{node.name}</span>
+      </nav>
+      <h1 class="page-title">{node.name}</h1>
+      <p class="page-sub">{node.posts.length} 篇文章{node.names.length > 1 ? ` · ${titlePath}` : ''}</p>
+    </header>
+
+    {
+      node.children.length > 0 && (
+        <nav class="chips" aria-label="子分类">
+          {node.children.map((c) => (
+            <a class="chip" href={c.url}>
+              {c.name}
+              <span class="chip__count">{c.posts.length}</span>
+            </a>
+          ))}
+        </nav>
+      )
+    }
+
+    <ol class="post-list">
+      {node.posts.map((post) => <PostItem post={post} />)}
+    </ol>
+  </div>
+</BaseLayout>

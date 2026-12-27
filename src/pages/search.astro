@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="搜索" description="搜索本站文章。" page="search" backTo="/">
+  <div class="wrap wrap--narrow">
+    <header class="page-head">
+      <h1 class="page-title">搜索</h1>
+    </header>
+
+    <div class="search-box">
+      <span class="search-box__icon"><Icon name="search" /></span>
+      <input
+        class="search-input"
+        type="search"
+        name="q"
+        placeholder="搜索文章…"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-label="搜索文章"
+        data-search-input
+      />
+    </div>
+
+    <p class="search-hint" data-search-hint role="status" aria-live="polite">输入关键词开始搜索</p>
+    <div class="search-results" data-search-results></div>
+  </div>
+</BaseLayout>

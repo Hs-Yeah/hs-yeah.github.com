@@ -1,0 +1,33 @@
+---
+import { SITE } from '../utils/site';
+
+const { repo, repoId, category, categoryId, mapping, reactionsEnabled, inputPosition, lang } = SITE.giscus;
+const enabled = Boolean(repoId && categoryId);
+---
+
+<section class="comments" data-pagefind-ignore aria-label="评论">
+  <h2 class="comments__title">评论</h2>
+  {
+    enabled ? (
+      <div
+        class="giscus"
+        data-giscus
+        data-repo={repo}
+        data-repo-id={repoId}
+        data-category={category}
+        data-category-id={categoryId}
+        data-mapping={mapping}
+        data-reactions={reactionsEnabled}
+        data-input-position={inputPosition}
+        data-lang={lang}
+      />
+    ) : (
+      <div class="comments__placeholder">
+        <strong>评论区待启用。</strong>
+        本站评论使用 giscus（GitHub Discussions）。请先在仓库开启 Discussions 并安装 giscus App，然后到 giscus.app 获取
+        <code>repoId</code> 与 <code>categoryId</code>，填入 <code>src/utils/site.ts</code> 的
+        <code>giscus</code> 配置，评论区会自动出现。
+      </div>
+    )
+  }
+</section>

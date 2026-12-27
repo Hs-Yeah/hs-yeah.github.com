@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostItem from '../../components/PostItem.astro';
+import { SITE } from '../../utils/site';
+import { getPosts, groupByYear } from '../../utils/posts';
+
+const posts = await getPosts();
+const groups = groupByYear(posts);
+const tabs = [
+  { key: 'all', label: '全部', posts },
+  ...groups.map((g) => ({ key: g.year, label: g.year, posts: g.posts })),
+];
+const year = new Date().getFullYear();
+---
+
+<BaseLayout title="文章" description={`全部文章，共 ${posts.length} 篇，按年份分组浏览。`} page="posts" backTo="/">
+  <div class="wrap">
+    <div class="pivot" data-pivot>
+      <div class="pivot__head">
+        <h1 class="page-title">文章</h1>
+        <div class="pivot__tabs" role="tablist" aria-label="按年份筛选" data-pivot-tabs>
+          {
+            tabs.map((t, i) => (
+              <button
+                class:list={['pivot__tab', { 'is-active': i === 0 }]}
+                type="button"
+                role="tab"
+                id={`tab-${t.key}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                aria-controls={`panel-${t.key}`}
+                data-pivot-tab={t.key}
+              >
+                {t.label}
+                <span class="pivot__count">{t.posts.length}</span>
+              </button>
+            ))
+          }
+          <span class="pivot__indicator" data-pivot-indicator aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="pivot__viewport" data-pivot-viewport>
+        {
+          tabs.map((t, i) => (
+            <section
+              class="pivot__panel"
+              id={`panel-${t.key}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${t.key}`}
+              data-pivot-panel={t.key}
+              tabindex={i === 0 ? undefined : -1}
+            >
+              <ol class="post-list">
+                {t.posts.map((post) => (
+                  <PostItem post={post} />
+                ))}
+              </ol>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+
+    <footer class="site-foot">
+      <span>共 {posts.length} 篇文章</span>
+      <span><a href="/archive/">按年归档</a> · <a href="/rss.xml">RSS</a></span>
+    </footer>
+  </div>
+</BaseLayout>

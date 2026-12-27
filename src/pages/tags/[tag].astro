@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostItem from '../../components/PostItem.astro';
+import { buildTags, getPosts, type TagInfo } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tags = buildTags(posts);
+  return tags.map((tag) => ({
+    params: { tag: tag.slug },
+    props: { tag },
+  }));
+}
+
+interface Props {
+  tag: TagInfo;
+}
+const { tag } = Astro.props;
+---
+
+<BaseLayout
+  title={`#${tag.name} · 标签`}
+  description={`标签 ${tag.name} 下的全部文章，共 ${tag.count} 篇。`}
+  page="tag"
+  backTo="/tags/"
+>
+  <div class="wrap wrap--narrow">
+    <header class="page-head">
+      <nav class="crumbs" aria-label="标签路径">
+        <a href="/tags/">标签</a>
+        <span class="crumbs__sep" aria-hidden="true">/</span>
+        <span aria-current="page">{tag.name}</span>
+      </nav>
+      <h1 class="page-title">
+        <span class="accent" aria-hidden="true">#</span>{tag.name}
+      </h1>
+      <p class="page-sub">{tag.count} 篇文章</p>
+    </header>
+
+    <ol class="post-list">
+      {tag.posts.map((post) => <PostItem post={post} />)}
+    </ol>
+  </div>
+</BaseLayout>

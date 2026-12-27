@@ -1,0 +1,21 @@
+{
+  "name": "hs-yeah-blog",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist && node scripts/build-redirects.mjs",
+    "preview": "astro preview",
+    "migrate:content": "node scripts/migrate-content.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@fontsource/selawik": "^6.0.0",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
+  }
+}

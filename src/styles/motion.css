@@ -1,0 +1,94 @@
+/* ============================================================
+   动效：磁贴入场、Tilt 过渡、翻面与降级
+   Turnstile / Continuum / Slide 的页面级动画由 scripts/navigation.ts
+   通过 Web Animations API 驱动，数值与这里保持同一套令牌。
+   ============================================================ */
+
+/* 磁贴 Tilt：默认回弹 150ms；按住时由 JS 加 .is-tilting 切到 100ms 跟随 */
+[data-tilt] {
+  transition: transform 150ms var(--ease-turn-in);
+  transform-style: preserve-3d;
+  will-change: auto;
+}
+[data-tilt].is-tilting {
+  transition: transform 100ms linear;
+}
+
+/* 首次进入的磁贴 stagger 入场 */
+.tiles.is-entering .tile {
+  opacity: 0;
+  animation: tileIn 320ms var(--ease-turn-in) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes tileIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 主题切换时的短过渡 */
+body,
+.appbar,
+.sheet__panel {
+  transition: background-color 150ms linear, color 150ms linear, border-color 150ms linear;
+}
+
+/* 转场期间锁定输入与文本选择 */
+.is-transitioning [data-app] {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Continuum 飞行克隆体 */
+.continuum-fly {
+  position: fixed;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--accent);
+  color: var(--on-accent);
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  box-shadow: none;
+  will-change: transform, opacity;
+}
+.continuum-fly__title {
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 400;
+  line-height: 1.25;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* 减少动态效果：关闭所有装饰性动画与过渡 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .tiles.is-entering .tile {
+    opacity: 1;
+    animation: none;
+  }
+  [data-tilt] {
+    transition: none;
+  }
+}

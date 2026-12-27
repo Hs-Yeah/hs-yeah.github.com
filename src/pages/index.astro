@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostItem from '../components/PostItem.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../utils/site';
+import { getPosts } from '../utils/posts';
+
+const posts = await getPosts();
+const latest = posts.slice(0, 5);
+const latestTitles = posts.slice(0, 4).map((p) => p.data.title);
+const flipTitles = JSON.stringify(latestTitles);
+const now = new Date();
+const buildDate = `${now.getUTCMonth() + 1}月${now.getUTCDate()}日`;
+const year = new Date().getFullYear();
+---
+
+<BaseLayout title={SITE.title} page="home" backTo="/">
+  <div class="wrap home">
+    <header class="home__head">
+      <p class="home__date" data-today>{buildDate}</p>
+      <h1 class="home__title">{SITE.title}</h1>
+      <p class="home__tagline">{SITE.tagline}</p>
+    </header>
+
+    <section class="tiles" data-tiles aria-label="开始屏幕">
+      <a
+        class="tile tile--wide tile--flip"
+        href="/posts/"
+        data-tilt
+        data-flip-tile
+        data-titles={flipTitles}
+        aria-label={`最新文章，共 ${posts.length} 篇`}
+        style="--i:0"
+      >
+        <span class="tile__flip" data-flip-inner>
+          <span class="tile__face tile__face--front">
+            <span class="tile__icon"><Icon name="rss" /></span>
+            <span>
+              <span class="tile__label">最新文章</span>
+              <span class="tile__sub" data-flip-text>{latestTitles[0]}</span>
+            </span>
+          </span>
+          <span class="tile__face tile__face--back" aria-hidden="true">
+            <span class="tile__icon"><Icon name="rss" /></span>
+            <span>
+              <span class="tile__label">最新文章</span>
+              <span class="tile__sub" data-flip-text>{latestTitles[1] ?? latestTitles[0]}</span>
+            </span>
+          </span>
+        </span>
+      </a>
+
+      <a class="tile" href="/posts/" data-tilt style="--i:1">
+        <span class="tile__icon"><Icon name="list" /></span>
+        <span class="tile__label">文章列表</span>
+      </a>
+      <a class="tile" href="/archive/" data-tilt style="--i:2">
+        <span class="tile__icon"><Icon name="archive" /></span>
+        <span class="tile__label">归档</span>
+      </a>
+      <a class="tile" href="/categories/" data-tilt style="--i:3">
+        <span class="tile__icon"><Icon name="grid" /></span>
+        <span class="tile__label">分类</span>
+      </a>
+      <a class="tile" href="/tags/" data-tilt style="--i:4">
+        <span class="tile__icon"><Icon name="hash" /></span>
+        <span class="tile__label">标签</span>
+      </a>
+      <a class="tile" href="/search/" data-tilt style="--i:5">
+        <span class="tile__icon"><Icon name="search" /></span>
+        <span class="tile__label">搜索</span>
+      </a>
+      <a class="tile" href="/about/" data-tilt style="--i:6">
+        <span class="tile__icon"><Icon name="info" /></span>
+        <span class="tile__label">关于</span>
+      </a>
+    </section>
+
+    <section class="home__recent" aria-labelledby="recent-title">
+      <div class="home__recent-head">
+        <h2 class="section-title" id="recent-title">最近更新</h2>
+        <a class="home__more" href="/posts/">全部 {posts.length} 篇 →</a>
+      </div>
+      <ol class="post-list">
+        {latest.map((post) => <PostItem post={post} />)}
+      </ol>
+    </section>
+
+    <footer class="site-foot">
+      <span>© 2014–{year} {SITE.author.name}</span>
+      <span>
+        <a href="/rss.xml">RSS</a> · <a href="/atom.xml">Atom</a> ·
+        <a href={SITE.repo} target="_blank" rel="noopener noreferrer">GitHub</a>
+      </span>
+    </footer>
+  </div>
+</BaseLayout>

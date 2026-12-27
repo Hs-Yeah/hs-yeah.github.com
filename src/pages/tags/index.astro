@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildTags, getPosts } from '../../utils/posts';
+
+const posts = await getPosts();
+const tags = buildTags(posts);
+const sizeClass = (count: number) =>
+  count >= 10 ? 'tag--xl' : count >= 4 ? 'tag--lg' : count >= 2 ? 'tag--md' : 'tag--sm';
+---
+
+<BaseLayout title="标签" description="按标签浏览全部文章。" page="tags" backTo="/">
+  <div class="wrap wrap--narrow">
+    <header class="page-head">
+      <h1 class="page-title">标签</h1>
+      <p class="page-sub">{tags.length} 个标签 · {posts.length} 篇文章</p>
+    </header>
+
+    <nav class="tag-cloud" aria-label="全部标签">
+      {
+        tags.map((t) => (
+          <a class:list={['tag', sizeClass(t.count)]} href={t.url}>
+            <span class="tag__hash" aria-hidden="true">#</span>
+            {t.name}
+            <span class="tag__count">{t.count}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</BaseLayout>
