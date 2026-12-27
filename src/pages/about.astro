@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../utils/site';
+import { getPosts } from '../utils/posts';
+
+const posts = await getPosts();
+const firstYear = posts.length ? posts[posts.length - 1].data.date.getUTCFullYear() : '';
+---
+
+<BaseLayout title="关于" description="关于 Hs_Yeah's Blog。" page="about" backTo="/">
+  <div class="wrap wrap--narrow">
+    <header class="page-head">
+      <h1 class="page-title">关于</h1>
+    </header>
+
+    <div class="prose">
+      <p class="about__lead">你好，我是 {SITE.author.name}。这里是我的个人博客，{SITE.tagline}。</p>
+      <p>
+        博客始建于 {firstYear} 年，最早跑在 Jekyll 上，记录的多是 ACM 题解、Jekyll 折腾笔记、OS X 使用和一点日常。
+        2026 年底翻新为 Astro 静态站，换上了 Windows Phone 风格的界面与转场动效，文章内容保持原样。
+      </p>
+      <p>
+        站内文章按时间与分类整理：可以从 <a href="/archive/">归档</a> 按年份翻，或从
+        <a href="/categories/">分类</a>、<a href="/tags/">标签</a> 进入，也可以直接
+        <a href="/search/">搜索</a>。全站共 {posts.length} 篇文章。
+      </p>
+      <p>
+        本站是纯静态站点，没有跟踪统计、没有广告；评论使用 giscus，基于 GitHub Discussions。
+        如果你想订阅更新，可以使用 <a href="/rss.xml">RSS</a> 或 <a href="/atom.xml">Atom</a>。
+      </p>
+    </div>
+
+    <div class="about__meta">
+      <a class="about__link" href={SITE.repo} target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+      <a class="about__link" href="/rss.xml">RSS 订阅</a>
+      <a class="about__link" href={`mailto:${SITE.author.email}`}>邮件联系</a>
+    </div>
+
+    <footer class="site-foot">
+      <span>© 2014–{new Date().getFullYear()} {SITE.author.name}</span>
+      <span>Powered by Astro · Windows Phone 风格</span>
+    </footer>
+  </div>
+</BaseLayout>

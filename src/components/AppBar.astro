@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro';
+import { ACCENTS, SITE } from '../utils/site';
+---
+
+<footer class="appbar" data-appbar>
+  <div class="appbar__inner">
+    <button class="appbar__btn appbar__back" type="button" data-back aria-label="返回">
+      <Icon name="arrow-left" />
+    </button>
+    <span class="appbar__spacer"></span>
+    <a class="appbar__btn" href="/search/" aria-label="搜索">
+      <Icon name="search" />
+    </a>
+    <button class="appbar__btn" type="button" data-share aria-label="分享">
+      <Icon name="share" />
+    </button>
+    <button class="appbar__btn" type="button" data-top aria-label="回到顶部">
+      <Icon name="arrow-up" />
+    </button>
+    <button
+      class="appbar__btn"
+      type="button"
+      data-sheet-open
+      aria-label="设置与更多"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+    >
+      <Icon name="more" />
+    </button>
+  </div>
+</footer>
+
+<div class="sheet" data-sheet hidden>
+  <div class="sheet__overlay" data-sheet-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="设置与更多" tabindex="-1" data-sheet-panel>
+    <div class="sheet__head">
+      <h2 class="sheet__title">设置与更多</h2>
+      <button class="sheet__close" type="button" data-sheet-close aria-label="关闭">
+        <Icon name="close" />
+      </button>
+    </div>
+
+    <section class="sheet__section">
+      <h3 class="sheet__label">主题</h3>
+      <div class="seg" role="group" aria-label="主题">
+        <button class="seg__btn" type="button" data-set-theme="dark">深色</button>
+        <button class="seg__btn" type="button" data-set-theme="light">浅色</button>
+      </div>
+    </section>
+
+    <section class="sheet__section">
+      <h3 class="sheet__label">强调色</h3>
+      <div class="accents" role="group" aria-label="强调色">
+        {ACCENTS.map((a) => (
+          <button
+            class="accent-dot"
+            type="button"
+            data-set-accent={a.name}
+            aria-label={a.label}
+            title={a.label}
+            style={`--dot:${a.hex};--dot-on:${a.on}`}
+          ></button>
+        ))}
+      </div>
+    </section>
+
+    <nav class="sheet__links" aria-label="更多链接">
+      <a href="/about/">关于</a>
+      <a href="/archive/">归档</a>
+      <a href="/rss.xml">RSS 订阅</a>
+      <a href={SITE.repo} target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+    </nav>
+  </div>
+</div>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>

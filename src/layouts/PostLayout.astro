@@ -1,0 +1,106 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Giscus from '../components/Giscus.astro';
+import {
+  categorySlug,
+  categoryUrl,
+  excerpt,
+  formatDate,
+  isoDate,
+  postUrl,
+  readingTime,
+  tagSlug,
+  tagUrl,
+  type Post,
+} from '../utils/posts';
+
+interface Props {
+  post: Post;
+  /** 时间上更早的一篇（上一篇） */
+  prev?: Post;
+  /** 时间上更新的一篇（下一篇） */
+  next?: Post;
+}
+const { post, prev, next } = Astro.props;
+const { Content } = await render(post);
+const cats = post.data.categories ?? [];
+const tags = post.data.tags ?? [];
+const catLinks = cats.map((name, i) => ({
+  name,
+  url: categoryUrl(cats.slice(0, i + 1).map(categorySlug)),
+}));
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={excerpt(post, 120)}
+  page="post"
+  backTo="/posts/"
+  ogType="article"
+>
+  <article class="post">
+    <header class="post__head" data-continuum-target>
+      <nav class="post__crumbs" aria-label="分类">
+        {catLinks.length === 0 && <span>未分类</span>}
+        {
+          catLinks.map((c, i) => (
+            <>
+              <a href={c.url}>{c.name}</a>
+              {i < catLinks.length - 1 && <span class="post__crumbs-sep" aria-hidden="true">/</span>}
+            </>
+          ))
+        }
+      </nav>
+      <h1 class="post__title">{post.data.title}</h1>
+      <p class="post__meta">
+        <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+        <span class="post__meta-sep" aria-hidden="true">·</span>
+        <span>约 {readingTime(post)} 分钟</span>
+      </p>
+    </header>
+
+    <div class="post__body prose" data-pagefind-body>
+      <Content />
+    </div>
+
+    <footer class="post__foot" data-pagefind-ignore>
+      {
+        tags.length > 0 && (
+          <div class="post__tags" aria-label="标签">
+            {tags.map((t) => (
+              <a class="chip" href={tagUrl(tagSlug(t))}>
+                <span class="accent">#</span>
+                {t}
+              </a>
+            ))}
+          </div>
+        )
+      }
+      <nav class="post__nav" aria-label="上一篇与下一篇">
+        {
+          prev ? (
+            <a class="post-nav post-nav--prev" href={postUrl(prev)} data-dir="backward">
+              <span class="post-nav__label">← 上一篇</span>
+              <span class="post-nav__title">{prev.data.title}</span>
+            </a>
+          ) : (
+            <span class="post-nav post-nav--prev is-disabled" aria-hidden="true"></span>
+          )
+        }
+        {
+          next ? (
+            <a class="post-nav post-nav--next" href={postUrl(next)} data-dir="forward">
+              <span class="post-nav__label">下一篇 →</span>
+              <span class="post-nav__title">{next.data.title}</span>
+            </a>
+          ) : (
+            <span class="post-nav post-nav--next is-disabled" aria-hidden="true"></span>
+          )
+        }
+      </nav>
+    </footer>
+
+    <Giscus />
+  </article>
+</BaseLayout>

@@ -1,0 +1,36 @@
+old_url,path,type,source_file,title,new_site_handling
+https://hs-yeah.github.io/2014/04/24/Hello-World,/2014/04/24/Hello-World,post,2014-04-24-Hello-World.md,Hello World!,跳转页 → /posts/2014/04/24/Hello-World/
+https://hs-yeah.github.io/jekyll/2014/04/25/Jekyll-Escape-Character,/jekyll/2014/04/25/Jekyll-Escape-Character,post,2014-04-25-Jekyll-Escape-Character.md,Jekyll 花括号百分号转义输出,跳转页 → /posts/2014/04/25/Jekyll-Escape-Character/
+https://hs-yeah.github.io/jekyll/2014/04/25/Jekyll-Intro,/jekyll/2014/04/25/Jekyll-Intro,post,2014-04-25-Jekyll-Intro.md,Jekyll 入门,跳转页 → /posts/2014/04/25/Jekyll-Intro/
+https://hs-yeah.github.io/jekyll/2014/04/25/Liquid-Exception-highlight-tag-was-never-closed,/jekyll/2014/04/25/Liquid-Exception-highlight-tag-was-never-closed,post,2014-04-25-Liquid-Exception-highlight-tag-was-never-closed.md,Jekyll 提示 Liquid Exception：highlight tag was never closed 的解决办法,跳转页 → /posts/2014/04/25/Liquid-Exception-highlight-tag-was-never-closed/
+https://hs-yeah.github.io/acm/2014/04/29/LuoGu-Online-Judge-1012,/acm/2014/04/29/LuoGu-Online-Judge-1012,post,2014-04-29-LuoGu-Online-Judge-1012.md,ACM 题目：连接若干整数以组成最大整数,跳转页 → /posts/2014/04/29/LuoGu-Online-Judge-1012/
+https://hs-yeah.github.io/os%20x/2014/05/02/OS-X-Bash-Configuration,/os x/2014/05/02/OS-X-Bash-Configuration,post,2014-05-02-OS-X-Bash-Configuration.md,OS X 自带 Bash 装修工程,跳转页 → /posts/2014/05/02/OS-X-Bash-Configuration/
+https://hs-yeah.github.io/acm/2014/05/11/USACO-Section-1.1-PROB-Greedy-Gift-Givers,/acm/2014/05/11/USACO-Section-1.1-PROB-Greedy-Gift-Givers,post,2014-05-11-USACO-Section-1.1-PROB-Greedy-Gift-Givers.md,ACM 题目：Greedy Gift Givers,跳转页 → /posts/2014/05/11/USACO-Section-1.1-PROB-Greedy-Gift-Givers/
+https://hs-yeah.github.io/acm/dp/%E5%8C%BA%E9%97%B4dp/2014/05/13/NYOJ-737,/acm/dp/区间dp/2014/05/13/NYOJ-737,post,2014-05-13-NYOJ-737.md,ACM 题目：合并石子,跳转页 → /posts/2014/05/13/NYOJ-737/
+https://hs-yeah.github.io/acm/2014/05/15/USACO-Section-1.1-PROB-Friday-the-Thirteenth,/acm/2014/05/15/USACO-Section-1.1-PROB-Friday-the-Thirteenth,post,2014-05-15-USACO-Section-1.1-PROB-Friday-the-Thirteenth.md,ACM 题目：Friday the Thirteenth,跳转页 → /posts/2014/05/15/USACO-Section-1.1-PROB-Friday-the-Thirteenth/
+https://hs-yeah.github.io/2014/05/18/Added-Google-Advanced-Search-for-Site-Search,/2014/05/18/Added-Google-Advanced-Search-for-Site-Search,post,2014-05-18-Added-Google-Advanced-Search-for-Site-Search.md,于是，Blog 顶部导航栏右侧那个搜索框勉强能用了,跳转页 → /posts/2014/05/18/Added-Google-Advanced-Search-for-Site-Search/
+https://hs-yeah.github.io/acm/dfs/2014/05/19/HDOJ-1016,/acm/dfs/2014/05/19/HDOJ-1016,post,2014-05-19-HDOJ-1016.md,ACM 题目：Prime Ring Problem,跳转页 → /posts/2014/05/19/HDOJ-1016/
+https://hs-yeah.github.io/acm/%E8%B4%AA%E5%BF%83/2014/05/20/01-WikiOI-1098,/acm/贪心/2014/05/20/01-WikiOI-1098,post,2014-05-20-01-WikiOI-1098.md,ACM 题目：均分纸牌,跳转页 → /posts/2014/05/20/01-WikiOI-1098/
+https://hs-yeah.github.io/acm/2014/05/20/02-Sicily-ZSUCPC2004-1009,/acm/2014/05/20/02-Sicily-ZSUCPC2004-1009,post,2014-05-20-02-Sicily-ZSUCPC2004-1009.md,ACM 题目：Jaunt around the Zhuhai Campus,跳转页 → /posts/2014/05/20/02-Sicily-ZSUCPC2004-1009/
+https://hs-yeah.github.io/acm/%E5%8D%9A%E5%BC%88/2014/05/20/03-HDOJ-1564,/acm/博弈/2014/05/20/03-HDOJ-1564,post,2014-05-20-03-HDOJ-1564.md,ACM 题目：Play a game,跳转页 → /posts/2014/05/20/03-HDOJ-1564/
+https://hs-yeah.github.io/acm/2014/05/20/04-Silicy-UnknownProblemID,/acm/2014/05/20/04-Silicy-UnknownProblemID,post,2014-05-20-04-Silicy-UnknownProblemID.md,ACM 题目：分数,跳转页 → /posts/2014/05/20/04-Silicy-UnknownProblemID/
+https://hs-yeah.github.io/acm/2014/05/20/05-USACO-Section-1.1-PROB-Broken-Necklace,/acm/2014/05/20/05-USACO-Section-1.1-PROB-Broken-Necklace,post,2014-05-20-05-USACO-Section-1.1-PROB-Broken-Necklace.md,ACM 题目：Broken Necklace,跳转页 → /posts/2014/05/20/05-USACO-Section-1.1-PROB-Broken-Necklace/
+https://hs-yeah.github.io/acm/2014/07/13/USACO-Section-1.2-PROB-Milking-Cows,/acm/2014/07/13/USACO-Section-1.2-PROB-Milking-Cows,post,2014-07-13-USACO-Section-1.2-PROB-Milking-Cows.md,ACM 题目：Milking Cows,跳转页 → /posts/2014/07/13/USACO-Section-1.2-PROB-Milking-Cows/
+https://hs-yeah.github.io/acm/2014/07/15/%E4%BF%A1%E4%BD%BF,/acm/2014/07/15/信使,post,2014-07-15-信使.md,ACM 题目：信使,跳转页 → /posts/2014/07/15/信使/
+https://hs-yeah.github.io/acm/2014/07/16/01-HNUOJ-10411,/acm/2014/07/16/01-HNUOJ-10411,post,2014-07-16-01-HNUOJ-10411.md,ACM 题目：字符串的修改,跳转页 → /posts/2014/07/16/01-HNUOJ-10411/
+https://hs-yeah.github.io/acm/2014/07/17/%E9%AA%B0%E7%A5%9E%E7%A7%98%E7%AC%88,/acm/2014/07/17/骰神秘笈,post,2014-07-17-骰神秘笈.md,ACM 题目：骰神秘笈,跳转页 → /posts/2014/07/17/骰神秘笈/
+https://hs-yeah.github.io/acm/2014/07/21/01-RQNOJ-263,/acm/2014/07/21/01-RQNOJ-263,post,2014-07-21-01-RQNOJ-263.md,ACM 题目：最优乘车,跳转页 → /posts/2014/07/21/01-RQNOJ-263/
+https://hs-yeah.github.io/acm/2014/07/22/01-Silicy-1893,/acm/2014/07/22/01-Silicy-1893,post,2014-07-22-01-Silicy-1893.md,ACM 题目：Sell Ticket,跳转页 → /posts/2014/07/22/01-Silicy-1893/
+https://hs-yeah.github.io/acm/2014/07/25/01-%E5%8E%8B%E7%BC%A9%E5%90%8E%E7%BC%80%E6%95%B0%E7%BB%84,/acm/2014/07/25/01-压缩后缀数组,post,2014-07-25-01-压缩后缀数组.md,ACM 题目：压缩后缀数组,跳转页 → /posts/2014/07/25/01-压缩后缀数组/
+https://hs-yeah.github.io/acm/2014/08/13/01-%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84-SPFA,/acm/2014/08/13/01-最短路径-SPFA,post,2014-08-13-01-最短路径-SPFA.md,ACM 题目：最短路径,跳转页 → /posts/2014/08/13/01-最短路径-SPFA/
+https://hs-yeah.github.io/acm/2014/08/20/01-%E4%BA%B2%E6%88%9A,/acm/2014/08/20/01-亲戚,post,2014-08-20-01-亲戚.md,ACM 题目：亲戚,跳转页 → /posts/2014/08/20/01-亲戚/
+https://hs-yeah.github.io/acm/2014/08/21/01-HDOJ-1003,/acm/2014/08/21/01-HDOJ-1003,post,2014-08-21-01-HDOJ-1003.md,ACM 题目：Max Sum,跳转页 → /posts/2014/08/21/01-HDOJ-1003/
+https://hs-yeah.github.io/acm/2014/09/28/01-CSUOJ-1335,/acm/2014/09/28/01-CSUOJ-1335,post,2014-09-28-01-CSUOJ-1335.md,ACM 题目： 高桥和低桥,跳转页 → /posts/2014/09/28/01-CSUOJ-1335/
+https://hs-yeah.github.io/2015/02/27/Change-Site-Search-to-Swiftype,/2015/02/27/Change-Site-Search-to-Swiftype,post,2015-02-27-Change-Site-Search-to-Swiftype.md,将站内搜索引擎换到 Swiftype,跳转页 → /posts/2015/02/27/Change-Site-Search-to-Swiftype/
+https://hs-yeah.github.io/%E6%97%A5%E5%B8%B8/2015/06/17/Error-when-Backuping-iPhone,/日常/2015/06/17/Error-when-Backuping-iPhone,post,2015-06-17-Error-when-Backuping-iPhone.md,iTunes 备份 iPhone 提示“无法备份 iPhone，发生了一个错误”的解决过程,跳转页 → /posts/2015/06/17/Error-when-Backuping-iPhone/
+https://hs-yeah.github.io/archive,/archive,page,,归档,重做：/archive/（旧 archive.html 跳转页 → /archive/）
+https://hs-yeah.github.io/categories,/categories,page,,分类,重做：/categories/（旧 categories.html 跳转页 → /categories/）
+https://hs-yeah.github.io/,/,home,,首页,重做（开始屏幕）
+https://hs-yeah.github.io/pages,/pages,page,,页面列表,跳转页 → /about/
+https://hs-yeah.github.io/tags,/tags,page,,标签,重做：/tags/（旧 tags.html 跳转页 → /tags/）
+https://hs-yeah.github.io/History,/History,page,,站点历史（History.markdown）,跳转页 → /about/

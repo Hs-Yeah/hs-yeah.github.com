@@ -1,0 +1,106 @@
+/* ============================================================
+   Windows Phone 设计令牌
+   - 深色为默认：纯黑底 / 纯白字；浅色：纯白底 / 纯黑字
+   - 单一强调色（20 个 WP8 官方 Accent，可切换）
+   ============================================================ */
+
+:root {
+  --font-ui: "Selawik", "Segoe UI", "Segoe WP", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", Menlo, "DejaVu Sans Mono", monospace;
+
+  /* 默认：Cyan */
+  --accent: #1ba1e2;
+  --on-accent: #000000;
+
+  /* 动效令牌（WinJS 3/4 数值） */
+  --dur-turn-out: 128ms;
+  --dur-turn-in: 300ms;
+  --dur-continuum: 267ms;
+  --dur-slide: 300ms;
+  --dur-press: 100ms;
+  --dur-flip: 600ms;
+  --stagger: 33ms;
+  --ease-turn-out: cubic-bezier(0.4925, 0.01, 0.7675, -0.01);
+  --ease-turn-in: cubic-bezier(0.01, 0.975, 0.4775, 0.9775);
+  --ease-fade-out: cubic-bezier(1, -0.42, 0.995, -0.425);
+  --ease-fade-in: cubic-bezier(0, 2, 0, 2);
+  --ease-standard: cubic-bezier(0.1, 0.9, 0.2, 1);
+
+  /* 布局 */
+  --appbar-h: 72px;
+  --tile-gap: 8px;
+  --maxw: 1200px;
+  --reading: 760px;
+  --pad: clamp(20px, 4vw, 48px);
+
+  /* 字阶 */
+  --fs-display: clamp(44px, 9vw, 72px);
+  --fs-h1: clamp(34px, 5vw, 48px);
+  --fs-h2: clamp(26px, 3.4vw, 32px);
+  --fs-h3: clamp(21px, 2.5vw, 24px);
+  --fs-h4: clamp(18px, 2vw, 20px);
+  --fs-body: 18px;
+  --fs-small: 15px;
+  --fs-caption: 13px;
+}
+
+/* ---------------- 主题 ---------------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --fg: #ffffff;
+  --fg-subtle: rgba(255, 255, 255, 0.68);
+  --fg-faint: rgba(255, 255, 255, 0.44);
+  --surface: #171717;
+  --surface-2: #222222;
+  --line: rgba(255, 255, 255, 0.16);
+  --line-strong: rgba(255, 255, 255, 0.3);
+  --code-bg: #0d0d0d;
+  --overlay: rgba(0, 0, 0, 0.62);
+  --hover: rgba(255, 255, 255, 0.07);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: #000000;
+  --fg-subtle: rgba(0, 0, 0, 0.66);
+  --fg-faint: rgba(0, 0, 0, 0.44);
+  --surface: #f2f2f2;
+  --surface-2: #e7e7e7;
+  --line: rgba(0, 0, 0, 0.16);
+  --line-strong: rgba(0, 0, 0, 0.3);
+  --code-bg: #f5f5f5;
+  --overlay: rgba(255, 255, 255, 0.62);
+  --hover: rgba(0, 0, 0, 0.06);
+}
+
+/* 强调色用于正文/链接文字时，向当前前景色混合，保证深浅主题下的可读性 */
+:root {
+  --accent-ink: color-mix(in srgb, var(--accent) 72%, var(--fg));
+  --accent-soft: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* ---------------- 20 个 WP8 官方强调色 ---------------- */
+:root[data-accent="cyan"]    { --accent: #1ba1e2; --on-accent: #000000; }
+:root[data-accent="cobalt"]  { --accent: #0050ef; --on-accent: #ffffff; }
+:root[data-accent="teal"]    { --accent: #00aba9; --on-accent: #000000; }
+:root[data-accent="emerald"] { --accent: #008a00; --on-accent: #000000; }
+:root[data-accent="green"]   { --accent: #60a917; --on-accent: #000000; }
+:root[data-accent="lime"]    { --accent: #a4c400; --on-accent: #000000; }
+:root[data-accent="yellow"]  { --accent: #e3c800; --on-accent: #000000; }
+:root[data-accent="amber"]   { --accent: #f0a30a; --on-accent: #000000; }
+:root[data-accent="orange"]  { --accent: #fa6800; --on-accent: #000000; }
+:root[data-accent="red"]     { --accent: #e51400; --on-accent: #ffffff; }
+:root[data-accent="crimson"] { --accent: #a20025; --on-accent: #ffffff; }
+:root[data-accent="magenta"] { --accent: #d80073; --on-accent: #ffffff; }
+:root[data-accent="pink"]    { --accent: #f472d0; --on-accent: #000000; }
+:root[data-accent="violet"]  { --accent: #aa00ff; --on-accent: #ffffff; }
+:root[data-accent="indigo"]  { --accent: #6a00ff; --on-accent: #ffffff; }
+:root[data-accent="brown"]   { --accent: #825a2c; --on-accent: #ffffff; }
+:root[data-accent="olive"]   { --accent: #6d8764; --on-accent: #000000; }
+:root[data-accent="steel"]   { --accent: #647687; --on-accent: #ffffff; }
+:root[data-accent="mauve"]   { --accent: #76608a; --on-accent: #ffffff; }
+:root[data-accent="taupe"]   { --accent: #87794e; --on-accent: #000000; }

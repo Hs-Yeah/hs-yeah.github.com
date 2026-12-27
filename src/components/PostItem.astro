@@ -1,0 +1,21 @@
+---
+import { excerpt, formatDate, isoDate, postUrl, type Post } from '../utils/posts';
+
+interface Props {
+  post: Post;
+  compact?: boolean;
+  continuum?: boolean;
+}
+const { post, compact = false, continuum = true } = Astro.props;
+const url = postUrl(post);
+---
+
+<li class="post-item">
+  <a class="post-item__link" href={url} data-transition={continuum ? 'continuum' : undefined}>
+    <span class="post-item__main">
+      <span class="post-item__title">{post.data.title}</span>
+      {!compact && <span class="post-item__excerpt">{excerpt(post)}</span>}
+    </span>
+    <time class="post-item__date" datetime={isoDate(post.data.date)}>{formatDate(post.data.date, 'short')}</time>
+  </a>
+</li>

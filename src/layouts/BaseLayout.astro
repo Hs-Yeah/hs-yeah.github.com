@@ -1,0 +1,82 @@
+---
+import '@fontsource/selawik/latin-300.css';
+import '@fontsource/selawik/latin-400.css';
+import '@fontsource/selawik/latin-600.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import '../styles/motion.css';
+import AppBar from '../components/AppBar.astro';
+import { SITE } from '../utils/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  page: string;
+  /** 无站内历史时「返回」按钮的去向 */
+  backTo?: string;
+  ogType?: string;
+  noindex?: boolean;
+}
+const {
+  title,
+  description = SITE.description,
+  page,
+  backTo = '/',
+  ogType = 'website',
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title === SITE.title ? title : `${title} · ${SITE.title}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-accent="cyan">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.title} RSS`} href="/rss.xml" />
+    <link rel="alternate" type="application/atom+xml" title={`${SITE.title} Atom`} href="/atom.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <script is:inline>
+      (function () {
+        try {
+          var d = document.documentElement;
+          var t = localStorage.getItem('wp-theme');
+          if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+          var a = localStorage.getItem('wp-accent');
+          if (a && /^[a-z]+$/.test(a)) d.setAttribute('data-accent', a);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body data-page={page} data-back-to={backTo}>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <div id="app" class="app" data-app>
+      <main id="main" class="page" data-page-root tabindex="-1">
+        <slot />
+      </main>
+    </div>
+    <AppBar />
+    <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <script>
+      import '../scripts/app';
+      import '../scripts/navigation';
+    </script>
+  </body>
+</html>
